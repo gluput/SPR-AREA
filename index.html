@@ -1325,18 +1325,6 @@ loadState();
 </script>
 
 <script>
-(function() {
-  const SESSION_KEY = "spr_tangban_unlocked_v1", lockEl = document.getElementById("lockScreen"), appEl = document.getElementById("captureDashboard"), hdrEl = document.querySelector("header.hdr"), formEl = document.getElementById("lockForm"), inputEl = document.getElementById("passInput"), eyeBtn = document.getElementById("togglePassBtn"), errEl = document.getElementById("passErr");
-  if (eyeBtn && inputEl) eyeBtn.addEventListener("click", () => { inputEl.type = inputEl.type === "password" ? "text" : "password"; eyeBtn.textContent = inputEl.type === "password" ? "👁️" : "🙈"; });
-  function setLocked(locked) { lockEl.style.display = locked ? "flex" : "none"; hdrEl.style.display = locked ? "none" : ""; appEl.style.display = locked ? "none" : ""; }
-  if (sessionStorage.getItem(SESSION_KEY) === "1") setLocked(false);
-  else { setLocked(true); setTimeout(() => inputEl.focus(), 50); }
-  if (formEl) formEl.addEventListener("submit", async e => {
-    e.preventDefault();
-    if (await hashPassHex(inputEl.value) === LOGIN_PASS_HASH) { sessionStorage.setItem(SESSION_KEY, "1"); errEl.style.display = "none"; setLocked(false); }
-    else { errEl.style.display = "block"; inputEl.select(); }
-  });
-})();
-</script>
-</body>
+document.getElementById("lockScreen").style.display = "none";
+</script></body>
 </html>
